@@ -5,16 +5,10 @@ import {form, showError, clearError, resetResults, renderWeather} from "./functi
 
 const BASE_URL = "https://api.openweathermap.org/data/2.5/weather";
 
-const {
-  'city-name': cityNameInput,
-  'city-id': cityIdInput,
-  'cancel-btn': cancelBtn,
-} = form.elements;
+const {'city-name': cityNameInput, 'city-id': cityIdInput, 'cancel-btn': cancelBtn} = form.elements;
 
 cancelBtn.addEventListener("click", () => {
-  form.reset();
-  clearError();
-  resetResults();
+  form.reset(), clearError(), resetResults();
   cityNameInput.disabled = false;
   cityIdInput.disabled = true;
 });
@@ -32,10 +26,8 @@ function handleSearchTypeChange({target:{name, value}}) {
     ? [cityNameInput, cityIdInput]
     : [cityIdInput, cityNameInput];
 
-  inactiveInput.disabled = true;
-  inactiveInput.value = '';
-  activeInput.disabled = false;
-  activeInput.focus();
+  inactiveInput.disabled = true, inactiveInput.value = '';
+  activeInput.disabled = false, activeInput.focus();
 }
 
 async function handleFormSubmit(e) {
@@ -46,13 +38,7 @@ async function handleFormSubmit(e) {
   const activeInput = searchType === 'city-name' ? cityNameInput : cityIdInput;
   const queryValue = activeInput.value.trim();
 
-  if (!queryValue) {
-    showError(
-      searchType === 'city-name' ? 'Please enter a city name.' : 'Please enter a city ID.',
-      activeInput
-    );
-    return;
-  }
+  if (!queryValue) return showError(searchType, activeInput);
 
   const params = new URLSearchParams({
     [searchType === 'city-name' ? 'q' : 'id']: queryValue,

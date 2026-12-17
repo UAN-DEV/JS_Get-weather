@@ -10,9 +10,11 @@ const {
   'humidity-value': humidityValueEl,
 } = form.elements;
 
-export function showError(message, invalidInput = null) {
-  errorEl.textContent = message;
+const ERROR_MESSAGES = {'city-name': 'Please enter a city name.', 'city-id': 'Please enter a city ID.'};
+export function showError(messageOrType, invalidInput = null) {
+  errorEl.textContent = ERROR_MESSAGES[messageOrType] ?? messageOrType;
   errorEl.hidden = false;
+
   if (invalidInput) {
     invalidInput.classList.add('input-error');
     invalidInput.focus();
@@ -27,9 +29,9 @@ export function clearError() {
 }
 
 export function resetResults() {
-  tempValueEl.textContent = '—';
-  windValueEl.textContent = '—';
-  humidityValueEl.textContent = '—';
+  tempValueEl.textContent = '— °C';
+  windValueEl.textContent = '— m/s';
+  humidityValueEl.textContent = '— %';
 }
 
 export function renderWeather({ main: { temp, humidity }, wind: { speed } }) {
