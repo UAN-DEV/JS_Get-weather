@@ -22,10 +22,8 @@ export function showError(messageOrType, invalidInput = null) {
   errorEl.textContent = ERROR_MESSAGES[messageOrType] ?? messageOrType;
   errorEl.hidden = false;
 
-  if (invalidInput) {
-    invalidInput.classList.add('input-error');
-    invalidInput.focus();
-  }
+  invalidInput?.classList.add('input-error');
+  invalidInput?.focus();
 }
 
 export function clearError() {
@@ -35,15 +33,22 @@ export function clearError() {
   cityIdInput.classList.remove('input-error');
 }
 
-export function resetResults() {
+export function resetResults(error = null, invalidInput = null) {
   tempValueEl.textContent = '— °C';
   windValueEl.textContent = '— m/s';
   humidityValueEl.textContent = '— %';
+
+  if (error) {
+    console.error('Failed to fetch weather:', error);
+    showError(`Error: ${error.message}`, invalidInput);
+  }
 }
 
-export function renderWeather({ main: { temp, humidity }, wind: { speed }, name }) {
+
+export function renderWeather({ main: { temp, humidity }, wind: { speed }, name, id }) {
   tempValueEl.textContent = `${temp} °C`;
   windValueEl.textContent = `${speed} m/s`;
   humidityValueEl.textContent = `${humidity} %`;
-  if (cityNameInput.disabled && name) cityNameInput.value = name;
+  if (name) cityNameInput.value = name;
+  if (id) cityIdInput.value = id;
 }

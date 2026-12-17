@@ -35,9 +35,7 @@ async function handleFormSubmit(e) {
   if (!queryValue) return showError(searchType, activeInput);
 
   const params = new URLSearchParams({
-    [searchType === 'city-name' ? 'q' : 'id']: queryValue,
-    units: 'metric',
-    appid: API_KEY,
+    [searchType === 'city-name' ? 'q' : 'id']: queryValue, units: 'metric', appid: API_KEY,
   });
 
   try {
@@ -49,9 +47,7 @@ async function handleFormSubmit(e) {
 
     renderWeather(data);
   } catch (error) {
-    console.error('Failed to fetch weather:', error);
-    resetResults();
-    showError(`Error: ${error.message}`, activeInput);
+    resetResults(error, activeInput);
   }
 }
 
