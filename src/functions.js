@@ -8,7 +8,14 @@ const {
   'temp-value': tempValueEl,
   'wind-value': windValueEl,
   'humidity-value': humidityValueEl,
+  'cancel-btn': cancelBtn,
 } = form.elements;
+
+cancelBtn.addEventListener("click", () => {
+  form.reset(), clearError(), resetResults();
+  cityNameInput.disabled = false;
+  cityIdInput.disabled = true;
+});
 
 const ERROR_MESSAGES = {'city-name': 'Please enter a city name.', 'city-id': 'Please enter a city ID.'};
 export function showError(messageOrType, invalidInput = null) {

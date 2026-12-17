@@ -5,13 +5,7 @@ import {form, showError, clearError, resetResults, renderWeather} from "./functi
 
 const BASE_URL = "https://api.openweathermap.org/data/2.5/weather";
 
-const {'city-name': cityNameInput, 'city-id': cityIdInput, 'cancel-btn': cancelBtn} = form.elements;
-
-cancelBtn.addEventListener("click", () => {
-  form.reset(), clearError(), resetResults();
-  cityNameInput.disabled = false;
-  cityIdInput.disabled = true;
-});
+const {'city-name': cityNameInput, 'city-id': cityIdInput} = form.elements;
 
 form.addEventListener("input", clearError);
 form.addEventListener("submit", handleFormSubmit);
@@ -49,12 +43,9 @@ async function handleFormSubmit(e) {
   try {
     const response = await fetch(`${BASE_URL}?${params.toString()}`);
     const data = await response.json();
-
     console.log(data);
 
-    if (!response.ok) {
-      throw new Error(data.message || `HTTP error: ${response.status}`);
-    }
+    if (!response.ok) throw new Error(data.message || `HTTP error: ${response.status}`)
 
     renderWeather(data);
   } catch (error) {
