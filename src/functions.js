@@ -41,8 +41,9 @@ export function resetResults() {
   humidityValueEl.textContent = '— %';
 }
 
-export function renderWeather({ main: { temp, humidity }, wind: { speed } }) {
+export function renderWeather({ main: { temp, humidity }, wind: { speed }, name }) {
   tempValueEl.textContent = `${temp} °C`;
   windValueEl.textContent = `${speed} m/s`;
   humidityValueEl.textContent = `${humidity} %`;
+  if (cityNameInput.disabled && name) cityNameInput.value = name;
 }
