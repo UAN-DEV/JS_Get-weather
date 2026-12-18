@@ -1,55 +1,9 @@
-"use strict";
+'use strict';
 
-import {API_KEY} from './config.js'
-import {form, showError, clearError, resetResults, renderWeather} from "./functions.js";
+import weatherFormConfig from './formConfig.js';
+import WeatherForm from './weatherForm.js';
+import handleWeatherSubmit from './weatherHandler.js';
 
-const BASE_URL = "https://api.openweathermap.org/data/2.5/weather";
+const weatherForm = new WeatherForm(weatherFormConfig, handleWeatherSubmit);
 
-const {'city-name': cityNameInput, 'city-id': cityIdInput} = form.elements;
-
-form.addEventListener("input", clearError);
-form.addEventListener("submit", handleFormSubmit);
-form.addEventListener('change', handleSearchTypeChange);
-
-
-function handleSearchTypeChange({target:{name, value}}) {
-  if (name !== 'searchType') return;
-
-  clearError();
-  const [activeInput, inactiveInput] = value === 'city-name'
-    ? [cityNameInput, cityIdInput]
-    : [cityIdInput, cityNameInput];
-
-  inactiveInput.disabled = true, inactiveInput.value = '';
-  activeInput.disabled = false, activeInput.focus();
-}
-
-async function handleFormSubmit(e) {
-  e.preventDefault();
-  clearError();
-
-  const searchType = form.elements.searchType.value;
-  const activeInput = searchType === 'city-name' ? cityNameInput : cityIdInput;
-  const queryValue = activeInput.value.trim();
-
-  if (!queryValue) return showError(searchType, activeInput);
-
-  const params = new URLSearchParams({
-    [searchType === 'city-name' ? 'q' : 'id']: queryValue, units: 'metric', appid: API_KEY,
-  });
-
-  try {
-    const response = await fetch(`${BASE_URL}?${params.toString()}`);
-    const data = await response.json();
-    console.log(data);
-
-    if (!response.ok) throw new Error(data.message || `HTTP error: ${response.status}`)
-
-    renderWeather(data);
-  } catch (error) {
-    resetResults(error, activeInput);
-  }
-}
-
-
-
+weatherForm.mount();
