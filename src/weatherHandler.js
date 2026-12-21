@@ -8,7 +8,7 @@ const BASE_URL = `https://${host}/${path}`;
 
 export default async function handleWeatherSubmit({ searchType, queryValue, activeInput }, formInstance) {
   const params = new URLSearchParams(
-    {[searchType === 'city-name' ? 'q' : 'id']: queryValue, units: 'metric', appid: API_KEY}
+    {[searchType === 'name' ? 'q' : 'id']: queryValue, units: 'metric', appid: API_KEY}
   );
 
   try {

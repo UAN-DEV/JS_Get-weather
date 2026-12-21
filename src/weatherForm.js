@@ -2,20 +2,14 @@
 
 import createElement from './createElement.js';
 
-const ERROR_MESSAGES = {'city-name': 'Please enter a city name.', 'city-id': 'Please enter a city ID.'};
+const ERROR_MESSAGES = { name: 'Please enter a city name.', code: 'Please enter a city ID.' };
 
 export default class WeatherForm {
   constructor(formConfig, onSubmit) {
     this.formConfig = formConfig;
     this.onSubmit = onSubmit;
-    this.form = createElement(this.formConfig)
-    this.els = this.form.elements;
-    this.errorEl = this.els['error-message'];
-    this.cityNameEl = this.els['city-name'];
-    this.cityIdEl = this.els['city-id'];
-    this.tempEl = this.els['temp-value'];
-    this.windEl = this.els['wind-value'];
-    this.humidityEl = this.els['humidity-value'];
+    this.form = createElement(this.formConfig);
+    for (const el of this.form.querySelectorAll('[id]')) this[`${el.id}El`] = el;
     this.initEvents();
   }
 
@@ -23,27 +17,24 @@ export default class WeatherForm {
     this.form.addEventListener('input', () => this.clearError());
     this.form.addEventListener('change', (e) => this.handleSearchTypeChange(e));
     this.form.addEventListener('submit', (e) => this.handleSubmit(e));
-    this.els['cancel-btn'].addEventListener('click', () => this.reset());
+    this.cancelEl.addEventListener('reset', () => this.handleReset());
   }
 
   handleSearchTypeChange({ target: { name, value } }) {
     if (name !== 'searchType') return;
 
     this.clearError();
-    const [activeInput, inactiveInput] = value === 'city-name' ? [this.cityNameEl, this.cityIdEl] : [this.cityIdEl, this.cityNameEl];
 
+    const [activeInput, inactiveInput] = value === 'name' ? [this.nameEl, this.codeEl] : [this.codeEl, this.nameEl];
     ([inactiveInput.disabled, inactiveInput.value, activeInput.disabled] = [true, '', false]);
     activeInput.focus();
   }
 
   handleSubmit(e) {
-    e.preventDefault();
-    this.clearError();
-
-    const searchType = this.els.searchType.value;
-    const activeInput = this.els[searchType];
+    e.preventDefault(), this.clearError(); 
+    const searchType = this.form.elements.searchType.value;
+    const activeInput = this[`${searchType}El`];
     const queryValue = activeInput.value.trim();
-
     if (!queryValue) return this.showError(searchType, activeInput);
 
     this.onSubmit({ searchType, queryValue, activeInput }, this);
@@ -52,15 +43,15 @@ export default class WeatherForm {
   showError(messageOrType, invalidInput = null) {
     this.errorEl.textContent = ERROR_MESSAGES[messageOrType] ?? messageOrType;
     this.errorEl.hidden = false;
-
-    invalidInput?.classList.add('input-error'), invalidInput?.focus();
+    invalidInput?.classList.add('input-error');
+    invalidInput?.focus();
   }
 
   clearError() {
     this.errorEl.textContent = '';
     this.errorEl.hidden = true;
-    this.cityNameEl.classList.remove('input-error');
-    this.cityIdEl.classList.remove('input-error');
+    this.nameEl.classList.remove('input-error');
+    this.codeEl.classList.remove('input-error');
   }
 
   resetResults(error = null, invalidInput = null) {
@@ -78,18 +69,16 @@ export default class WeatherForm {
     this.tempEl.textContent = `${temp} °C`;
     this.windEl.textContent = `${speed} m/s`;
     this.humidityEl.textContent = `${humidity} %`;
-
-    if (name) this.cityNameEl.value = name;
-    if (id) this.cityIdEl.value = id;
+    if (name) this.nameEl.value = name;
+    if (id) this.codeEl.value = id;
   }
 
-  reset() {
-    this.form.reset();
+  handleReset() {
     this.clearError();
     this.resetResults();
-    this.cityNameEl.disabled = false;
-    this.cityIdEl.disabled = true;
+    this.nameEl.disabled = false;
+    this.codeEl.disabled = true;
   }
 
-  mount(container = document.body) {container.append(this.form)}
+  mount(container = document.body) { container.append(this.form) }
 }

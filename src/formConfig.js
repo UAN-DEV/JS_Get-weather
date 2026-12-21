@@ -1,23 +1,23 @@
 'use strict';
 
 const cityNameInputConfig = 
-{tag: 'input', attr: { type: 'text', id: 'city-name', name: 'cityName', placeholder: 'Enter city name' }};
+{tag: 'input', attr: { type: 'text', id: 'name', name: 'cityName', placeholder: 'Enter city name' }};
 const cityIdInputConfig = 
-{tag: 'input', attr: { type: 'text', id: 'city-id', name: 'cityId', placeholder: 'Enter city ID', disabled: '' }};
+{tag: 'input', attr: { type: 'text', id: 'code', name: 'cityId', placeholder: 'Enter city ID', disabled: '' }};
 
-const tempOutputConfig = {tag: 'output', class: 'item-value', attr: { id: 'temp-value' }, text: '— °C'};
-const windOutputConfig = {tag: 'output', class: 'item-value', attr: { id: 'wind-value' }, text: '— m/s'};
-const humidityOutputConfig = {tag: 'output', class: 'item-value', attr: { id: 'humidity-value' }, text: '— %'};
+const tempOutputConfig = {tag: 'output', class: 'item-value', attr: { id: 'temp' }, text: '— °C'};
+const windOutputConfig = {tag: 'output', class: 'item-value', attr: { id: 'wind' }, text: '— m/s'};
+const humidityOutputConfig = {tag: 'output', class: 'item-value', attr: { id: 'humidity' }, text: '— %'};
 
 const weatherFormConfig = {tag: 'form', class: 'weather-form', attr: { id: 'weather-form' }, childrens:[
   { tag: 'h1', class: 'title', text: 'Weather map' },
   {
     class: 'input-group',
-    childrens: [{ tag: 'label', attr: { for: 'city-name' }, text: 'City name' }, cityNameInputConfig],
+    childrens: [{ tag: 'label', attr: { for: 'name' }, text: 'City name' }, cityNameInputConfig],
   },
   {
     class: 'input-group',
-    childrens: [{ tag: 'label', attr: { for: 'city-id' }, text: 'City ID' }, cityIdInputConfig],
+    childrens: [{ tag: 'label', attr: { for: 'code' }, text: 'City ID' }, cityIdInputConfig],
   },
   {
     class: 'radio-group',
@@ -26,14 +26,14 @@ const weatherFormConfig = {tag: 'form', class: 'weather-form', attr: { id: 'weat
         tag: 'label', class: 'radio-item',
         childrens: [
           { tag: 'span', text: 'City name' },
-          { tag: 'input', attr: { type: 'radio', name: 'searchType', value: 'city-name', checked: '' } },
+          { tag: 'input', attr: { type: 'radio', name: 'searchType', value: 'name', checked: '' } },
         ],
       },
       {
         tag: 'label', class: 'radio-item',
         childrens: [
           { tag: 'span', text: 'City ID' },
-          { tag: 'input', attr: { type: 'radio', name: 'searchType', value: 'city-id' } },
+          { tag: 'input', attr: { type: 'radio', name: 'searchType', value: 'code' } },
         ],
       },
     ],
@@ -47,13 +47,13 @@ const weatherFormConfig = {tag: 'form', class: 'weather-form', attr: { id: 'weat
     ],
   },
   {
-    tag: 'output', class: 'error-message', attr: { id: 'error-message', hidden: '' },
+    tag: 'output', class: 'error-message', attr: { id: 'error', hidden: '' },
   },
   {
     class: 'buttons',
     childrens: [
-      { tag: 'button', attr: { type: 'submit', id: 'weather-btn' }, text: 'Weather' },
-      { tag: 'button', attr: { type: 'button', id: 'cancel-btn' }, text: 'Cancel' },
+      { tag: 'button', attr: { type: 'submit', id: 'submit' }, text: 'Weather' },
+      { tag: 'button', attr: { type: 'reset', id: 'cancel' }, text: 'Cancel' },
     ],
   },
 ]};
