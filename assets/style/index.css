@@ -3,6 +3,7 @@ body {
 }
 
 .title {
+  margin: -40px;
   text-align: center;
   font-size: 36px;
   margin-bottom: 15px;
@@ -10,8 +11,8 @@ body {
 
 .weather-form {
   max-width: 800px;
-  margin: 0 auto;
-  padding: 25px 60px;
+  margin: 50px auto 0;
+  padding: 0 60px 20px;
   border: 2px solid;
   display: flex;
   flex-direction: column;
