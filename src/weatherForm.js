@@ -17,7 +17,7 @@ export default class WeatherForm {
     this.form.addEventListener('input', () => this.clearError());
     this.form.addEventListener('change', (e) => this.handleSearchTypeChange(e));
     this.form.addEventListener('submit', (e) => this.handleSubmit(e));
-    this.cancelEl.addEventListener('reset', () => this.handleReset());
+    this.cancelEl.addEventListener('click', () => this.handleReset());
   }
 
   handleSearchTypeChange({ target: { name, value } }) {
@@ -74,10 +74,12 @@ export default class WeatherForm {
   }
 
   handleReset() {
+    this.nameEl.value = '';
+    this.codeEl.value = '';
     this.clearError();
     this.resetResults();
-    this.nameEl.disabled = false;
-    this.codeEl.disabled = true;
+    const searchType = this.form.elements.searchType.value;
+    this[`${searchType}El`].focus();
   }
 
   mount(container = document.body) { container.append(this.form) }

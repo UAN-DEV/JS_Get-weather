@@ -53,7 +53,7 @@ const weatherFormConfig = {tag: 'form', class: 'weather-form', attr: { id: 'weat
     class: 'buttons',
     childrens: [
       { tag: 'button', attr: { type: 'submit', id: 'submit' }, text: 'Weather' },
-      { tag: 'button', attr: { type: 'reset', id: 'cancel' }, text: 'Cancel' },
+      { tag: 'button', attr: { type: 'button', id: 'cancel' }, text: 'Cancel' },
     ],
   },
 ]};
